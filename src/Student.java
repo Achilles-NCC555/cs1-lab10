@@ -1,4 +1,3 @@
-package lab10;
 /**
  * Title: The Student Class
  *

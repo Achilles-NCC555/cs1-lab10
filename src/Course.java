@@ -1,12 +1,11 @@
-package lab10;
 /**
  * Title: The Course Class<
  * 
- * <p>Description: This class models a Course and is capable of storing references 
+ * Description: This class models a Course and is capable of storing references 
  * to Student objects. Students can be inserted in the course and the number of students
  * in the course can be determined. The average for a given exam can be calculated, the 
  * position of the Student with the lowest score for a given exam can be determined and 
- * the students at a given position can be returned.</p>
+ * the students at a given position can be returned.
  *
  * @author
  *

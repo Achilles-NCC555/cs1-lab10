@@ -11,7 +11,7 @@ import java.util.Scanner;
  */
 public class Lab10App
 {
-    public static void main(String[] args){
+    public static void main(String[] args) {
         // Create an empty course and display the number of students.
         Course course = new Course();
         System.out.println("The number of students is: " + course.getNumStudents());
@@ -30,7 +30,7 @@ public class Lab10App
         System.out.println(course);
 
         // Display each exam average for the two students.
-        for(int examNum = 1; examNum <= 4; examNum++){
+        for (int examNum = 1; examNum <= 4; examNum++) {
             System.out.println("The exam average for exam " + examNum + " is: "
                     + course.calcExamAverage(examNum));
         }
@@ -39,11 +39,14 @@ public class Lab10App
         // Read four grades, repeating the prompt for grades outside 0-100.
         Scanner input = new Scanner(System.in);
         grades = new double[4];
-        for(int i = 0; i < grades.length; i++){
-            do{
+        for (int i = 0; i < grades.length; i++) {
+            System.out.println("Enter a grade for exam " + (i + 1) + ":");
+            grades[i] = input.nextDouble();
+
+            while (!(grades[i] >= 0 && grades[i] <= 100)) {
                 System.out.println("Enter a grade for exam " + (i + 1) + ":");
                 grades[i] = input.nextDouble();
-            }while(!(grades[i] >= 0 && grades[i] <= 100));
+            }
         }
 
         // Insert the third student between the first two students.
@@ -53,14 +56,14 @@ public class Lab10App
         System.out.println(course);
 
         // Display the updated averages for all three students.
-        for(int examNum = 1; examNum <= 4; examNum++){
+        for (int examNum = 1; examNum <= 4; examNum++) {
             System.out.println("The exam average for exam " + examNum + " is: "
                     + course.calcExamAverage(examNum));
         }
         System.out.println();
 
         // Find the position of the lowest score for each valid exam.
-        for(int examNum = 1; examNum <= 4; examNum++){
+        for (int examNum = 1; examNum <= 4; examNum++) {
             System.out.println("The position of the student with the lowest exam "
                     + examNum + " is: " + course.findLowestExam(examNum));
         }

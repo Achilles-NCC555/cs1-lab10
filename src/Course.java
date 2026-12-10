@@ -21,7 +21,8 @@ public class Course
      * Description: Creates storage for at most 30 students and sets the number of
      * students in the course to 0.
      */
-    public Course(){
+    public Course()
+    {
         students = new Student[30];
         numStudents = 0;
     }
@@ -31,7 +32,8 @@ public class Course
      * Description: Returns the number of students currently in the course.
      * @return numStudents
      */
-    public int getNumStudents(){
+    public int getNumStudents()
+    {
         return numStudents;
     }
 
@@ -45,13 +47,16 @@ public class Course
      * @param newStudent - a reference to the student to be added 
      * @param pos - an integer indicating where the new Student should be added
      */
-    public void addStudentAtAnyPosition(Student newStudent, int pos){
+    public void addStudentAtAnyPosition(Student newStudent, int pos)
+    {
         // Validate the position and shift students to make room.
-        if(numStudents < students.length){
+        if(numStudents < students.length)
+        {
             if(pos < 0 || pos > numStudents)
                 pos = numStudents;
 
-            for(int i = numStudents; i > pos; i--){
+            for(int i = numStudents; i > pos; i--)
+            {
                 students[i] = students[i - 1];
             }
 
@@ -67,12 +72,14 @@ public class Course
      * @return the average for the specified exam
      */
     public double calcExamAverage(int examNum){
-        if(examNum >= 1 && examNum <= 4 && numStudents > 0){
+        if(examNum >= 1 && examNum <= 4 && numStudents > 0)
+        {
             examNum--;
             double average = 0;
 
             // Add this exam's score for each student.
-            for(int i = 0; i < numStudents; i++){
+            for(int i = 0; i < numStudents; i++)
+            {
                 double[] exams = students[i].getExams();
                 average = average + exams[examNum];
             }
@@ -94,7 +101,8 @@ public class Course
      * @return the index of the student with the lowest exam score for the 
      * specified exam
      */
-    public int findLowestExam(int examNum){
+    public int findLowestExam(int examNum)
+    {
         if(examNum >= 1 && examNum <= 4 && numStudents > 0){
             examNum--;
             int lowestStudent = 0;
@@ -102,9 +110,11 @@ public class Course
             double lowest = exams[examNum];
 
             // Compare the remaining students to the lowest score found.
-            for(int i = 1; i < numStudents; i++){
+            for(int i = 1; i < numStudents; i++)
+            {
                 exams = students[i].getExams();
-                if(exams[examNum] < lowest){
+                if(exams[examNum] < lowest)
+                {
                     lowest = exams[examNum];
                     lowestStudent = i;
                 }
@@ -122,9 +132,11 @@ public class Course
      * @return a reference to a string containing all the students in
      * the course
      */
-    public String toString(){
+    public String toString()
+    {
         String courseInfo = new String();
-        for(int i = 0; i < numStudents; i++){
+        for(int i = 0; i < numStudents; i++)
+        {
             courseInfo = courseInfo + students[i].toString() + "\n";
         }
         return courseInfo;
